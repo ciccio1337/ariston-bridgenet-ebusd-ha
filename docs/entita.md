@@ -92,9 +92,9 @@ File facoltativo, in sola lettura. I valori sono quelli letti sulla Elco AEROTOP
 
 | Messaggio | Menu | Significato | Valore letto |
 |---|---|---|---|
-| `quiet_start_mode`, `quiet_end_mode` | 1.12.3, 1.12.4 | Inizio e fine della modalità silenziosa | 12:15, 12:00 |
+| `quiet_start_timer`, `quiet_end_timer` | 1.12.3, 1.12.4 | Inizio e fine della modalità silenziosa | 12:15, 12:00 |
 | `pump_prerun_runtime` | 1.6.0 | Prefunzionamento del circolatore | 30 s |
-| `new_attempt_runtime` | 1.6.1 | Attesa prima di una nuova richiesta | 60 s |
+| `new_request_runtime` | 1.6.1 | Attesa prima di una nuova richiesta | 60 s |
 | `pump_overrun_runtime` | 1.6.2 | Post-circolazione | 5 min |
 | `dhw_max_charge_runtime` | 1.9.5 | Durata massima della carica ACS con la pompa | 120 min |
 | `buffer_control_mode` | 20.3.0 | Controllo del puffer: disattivato, a orario, sempre attivo | 2, sempre attivo |

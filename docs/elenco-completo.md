@@ -92,7 +92,7 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `buffer_setpoint_mode` | Setpoint puffer fisso o variabile 20.0.7 | `buffer_setpoint_mode` | `1f23` | broadcast | ✔ |
 | `buffer_settings_temp` | Setpoint puffer 20.0.3 e seguenti | `buffer_sg_ready_temp` (°C), `buffer_comfort_temp` (°C), `buffer_heater_offset` (°C), `buffer_cooling_temp` (°C) | `682e` | broadcast | ✔ |
 | `buffer_temp_status` | Temperatura puffer | `buffer_charging`, `buffer_temp` (°C) | `d99c` | broadcast | ✔ |
-| `cleanse_buffer_mode` | Antilegionella e carica puffer | `cleanse_frequency` (min), `cleanse_start`, `buffer_charge_mode`, `buffer_hysteresis` (°C) | `712b` | broadcast | ✔ |
+| `cleanse_buffer_mode` | Antilegionella e carica puffer | `cleanse_frequency` (min), `cleanse_start_timer`, `buffer_charge_mode`, `buffer_hysteresis` (°C) | `712b` | broadcast | ✔ |
 | `cleanse_max_runtime` | Durata massima antilegionella | `cleanse_max_duration` (h) | `ca2a` | broadcast | ✔ |
 | `cleanse_temp` | Temperatura antilegionella | `cleanse_temp` (°C) | `7d26` | broadcast | ✔ |
 | `config_version_counter` | System Configuration Change Counter | valore | `d140` | lettura | ✔ |
@@ -171,15 +171,15 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `live_6f96` | Setpoint 6f96/6197/6297 | `temp_6f96` (°C), `temp_6197` (°C), `temp_6297` (°C) | `6f96` | broadcast |  |
 | `live_d1f2` | Registri d1f2/d2f2/d3f2 | `unk_d1f2`, `unk_d2f2`, `unk_d3f2` | `d1f2` | broadcast |  |
 | `live_status` | Stato live (pompa principale / stato sistema) | `main_pump_live`, `em_phase`, `hybrid_status_live` | `c200` | broadcast | ✔ |
-| `new_attempt_runtime` | Attesa nuova richiesta 1.6.1 | `value` (s) | `d627` | lettura | ✔ |
+| `new_request_runtime` | Attesa nuova richiesta 1.6.1 | `value` (s) | `d627` | lettura | ✔ |
 | `night_temp_settings` |  | `Param_6277_UIN` (°C), `z1_night_temp` (°C), `z2_night_temp` (°C), `z3_night_temp` (°C) | `6277` | broadcast | ✔ |
 | `protech_anode` | ProTech Anode | valore | `0d23` | lettura |  |
 | `pump_antiblock` | Pump Antiblocking | valore | `1823` | lettura |  |
 | `pump_overrun_runtime` | Post-circolazione 1.6.2 | `value` (min) | `d727` | lettura | ✔ |
 | `pump_prerun_runtime` | Prefunzionamento circolatore 1.6.0 | `value` (s) | `d527` | lettura | ✔ |
 | `pv_electric_cost` | Hybrid system PV electric cost €c-kwh | valore (c€) | `662b` | lettura, scrittura |  |
-| `quiet_end_mode` | Fine modalita silenziosa 1.12.4 | `value` | `6a2b` | lettura | ✔ |
-| `quiet_start_mode` | Inizio modalita silenziosa 1.12.3 | `value` | `692b` | lettura | ✔ |
+| `quiet_end_timer` | Fine modalita silenziosa 1.12.4 | `value` | `6a2b` | lettura | ✔ |
+| `quiet_start_timer` | Inizio modalita silenziosa 1.12.3 | `value` | `692b` | lettura | ✔ |
 | `room_thermostat_1_status` | Termostato ambiente 1 1.17.0 | `value` | `011f` | lettura | ✔ |
 | `room_thermostat_2_status` | Termostato ambiente 2 1.17.1 | `value` | `021f` | lettura | ✔ |
 | `setpoint_temp` | Current Setpoint Temp | `z1_setpoint_temp` (°C), `z2_setpoint_temp` (°C), `z3_setpoint_temp` (°C) | `6996` | broadcast | ✔ |

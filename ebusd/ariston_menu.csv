@@ -5,6 +5,8 @@
 # Le righe attive rispondono su una Elco AEROTOP MONO 11X (22/12/2026). Quelle con #MUTO# li' non rispondono, ma altri
 # modelli potrebbero averle: per provarle togliere "#MUTO# ".
 #
+# Priorita' r5 e non r9: con filter-seen = 5 in mqtt-hassio.cfg i messaggi r9 non diventano entita' in HA.
+#
 # type,circuit,name,comment,QQ,ZZ,PBSB,ID,field,part,type,divider/values,unit,comment,...
 
 #### STATO
@@ -15,45 +17,45 @@ r5,energymgr,heater_1_status,Resistenza riscaldamento 1 1.18.5,,18,2000,1403,,s,
 r5,energymgr,room_thermostat_1_status,Termostato ambiente 1 1.17.0,,18,2000,011f,,s,IGN:1,,,,value,s,UCH,0=off;1=on,,
 r5,energymgr,room_thermostat_2_status,Termostato ambiente 2 1.17.1,,18,2000,021f,,s,IGN:1,,,,value,s,UCH,0=off;1=on,,
 r5,heatpump,safety_thermostat_status,Termostato di sicurezza 13.9.2,,1e,2001,0316,value,s,UCH,0=open;1=closed,,,,s,IGN:2,,,
-r9,energymgr,heater_1_hours,Ore resistenza 1 1.14.3,,18,2000,51d1,,s,IGN:1,,,,value,s,UIN,,h,
+r5,energymgr,heater_1_hours,Ore resistenza 1 1.14.3,,18,2000,51d1,,s,IGN:1,,,,value,s,UIN,,h,
 
 #### CONFIGURAZIONE IMPIANTO
-#MUTO# r9,energymgr,hydraulic_scheme_mode,Schema idraulico rilevato 1.16.1,,18,2000,d4f7,,s,IGN:1,,,,value,s,UCH,,,
-#MUTO# r9,energymgr,idu_type_mode,Tipo unita interna 1.0.0,,18,2000,d18d,,s,IGN:1,,,,value,s,UCH,,,
-#MUTO# r9,energymgr,odu_type_mode,Tipo unita esterna 1.0.1,,18,2000,ce8d,,s,IGN:1,,,,value,s,UCH,,,
-#MUTO# r9,energymgr,tank_management_mode,Gestione bollitore 1.0.2,,18,2000,d58d,,s,IGN:1,,,,value,s,UCH,0=nothing;1=ntc;2=thermostat,,
-#MUTO# r9,energymgr,heater_blocking_mode,Blocco fonti elettriche 1.1.5,,18,2000,c38f,,s,IGN:1,,,,value,s,UCH,0=nothing;1=soft_lockout;2=hard_lockout;3=hybrid_lockout,,
-r9,heatpump,heater_config_mode,Configurazione resistenza PDC 13.2.1,,1e,2001,1c23,value,s,UCH,,,,,s,IGN:2,,,
+#MUTO# r5,energymgr,hydraulic_scheme_mode,Schema idraulico rilevato 1.16.1,,18,2000,d4f7,,s,IGN:1,,,,value,s,UCH,,,
+#MUTO# r5,energymgr,idu_type_mode,Tipo unita interna 1.0.0,,18,2000,d18d,,s,IGN:1,,,,value,s,UCH,,,
+#MUTO# r5,energymgr,odu_type_mode,Tipo unita esterna 1.0.1,,18,2000,ce8d,,s,IGN:1,,,,value,s,UCH,,,
+#MUTO# r5,energymgr,tank_management_mode,Gestione bollitore 1.0.2,,18,2000,d58d,,s,IGN:1,,,,value,s,UCH,0=nothing;1=ntc;2=thermostat,,
+#MUTO# r5,energymgr,heater_blocking_mode,Blocco fonti elettriche 1.1.5,,18,2000,c38f,,s,IGN:1,,,,value,s,UCH,0=nothing;1=soft_lockout;2=hard_lockout;3=hybrid_lockout,,
+r5,heatpump,heater_config_mode,Configurazione resistenza PDC 13.2.1,,1e,2001,1c23,value,s,UCH,,,,,s,IGN:2,,,
 
 #### RESISTENZE E INTEGRAZIONE
-#MUTO# r9,energymgr,heater_ch_logic_mode,Logica integrazione riscaldamento 1.3.0,,18,2000,1488,,s,IGN:1,,,,value,s,UCH,,,
-r9,energymgr,heater_ch_stages_mode,Stadi resistenza riscaldamento 1.3.1,,18,2000,dd28,,s,IGN:1,,,,value,s,UCH,,,
-#MUTO# r9,energymgr,heater_ch_delay_time_count,Ritardo integrazione 1.3.3,,18,2000,da8d,,s,IGN:1,,,,value,s,UCH,,min,
-#MUTO# r9,energymgr,heater_ch_release_integral,Soglia integrale di attivazione 1.3.4,,18,2000,6f8c,,s,IGN:1,,,,value,s,UIN,,,
-#MUTO# r9,energymgr,heater_ch_reset_integral,Soglia integrale di azzeramento 1.3.5,,18,2000,708c,,s,IGN:1,,,,value,s,UIN,,,
-#MUTO# r9,energymgr,heater_dhw_logic_mode,Logica integrazione ACS 1.4.0,,18,2000,1588,,s,IGN:1,,,,value,s,UCH,,,
+#MUTO# r5,energymgr,heater_ch_logic_mode,Logica integrazione riscaldamento 1.3.0,,18,2000,1488,,s,IGN:1,,,,value,s,UCH,,,
+r5,energymgr,heater_ch_stages_mode,Stadi resistenza riscaldamento 1.3.1,,18,2000,dd28,,s,IGN:1,,,,value,s,UCH,,,
+#MUTO# r5,energymgr,heater_ch_delay_time_count,Ritardo integrazione 1.3.3,,18,2000,da8d,,s,IGN:1,,,,value,s,UCH,,min,
+#MUTO# r5,energymgr,heater_ch_release_integral,Soglia integrale di attivazione 1.3.4,,18,2000,6f8c,,s,IGN:1,,,,value,s,UIN,,,
+#MUTO# r5,energymgr,heater_ch_reset_integral,Soglia integrale di azzeramento 1.3.5,,18,2000,708c,,s,IGN:1,,,,value,s,UIN,,,
+#MUTO# r5,energymgr,heater_dhw_logic_mode,Logica integrazione ACS 1.4.0,,18,2000,1588,,s,IGN:1,,,,value,s,UCH,,,
 
 #### CIRCOLATORE E AVVIAMENTI
-r9,energymgr,pump_prerun_runtime,Prefunzionamento circolatore 1.6.0,,18,2000,d527,,s,IGN:1,,,,value,s,UCH,,s,
-r9,energymgr,new_attempt_runtime,Attesa nuova richiesta 1.6.1,,18,2000,d627,,s,IGN:1,,,,value,s,UCH,,s,
-r9,energymgr,pump_overrun_runtime,Post-circolazione 1.6.2,,18,2000,d727,,s,IGN:1,,,,value,s,UCH,,min,
-#MUTO# r9,energymgr,antifreeze_circulation_mode,Antigelo circolatore PDC 1.6.4,,18,2000,c58f,,s,IGN:1,,,,value,s,UCH,,,
-r9,energymgr,quiet_start_mode,Inizio modalita silenziosa 1.12.3,,18,2000,692b,,s,IGN:1,,,,value,s,VTM,,,
-r9,energymgr,quiet_end_mode,Fine modalita silenziosa 1.12.4,,18,2000,6a2b,,s,IGN:1,,,,value,s,VTM,,,
-r9,energymgr,floor_drying_mode,Asciugatura massetto 1.12.5,,18,2000,de28,,s,IGN:1,,,,value,s,UCH,,,
+r5,energymgr,pump_prerun_runtime,Prefunzionamento circolatore 1.6.0,,18,2000,d527,,s,IGN:1,,,,value,s,UCH,,s,
+r5,energymgr,new_request_runtime,Attesa nuova richiesta 1.6.1,,18,2000,d627,,s,IGN:1,,,,value,s,UCH,,s,
+r5,energymgr,pump_overrun_runtime,Post-circolazione 1.6.2,,18,2000,d727,,s,IGN:1,,,,value,s,UCH,,min,
+#MUTO# r5,energymgr,antifreeze_circulation_mode,Antigelo circolatore PDC 1.6.4,,18,2000,c58f,,s,IGN:1,,,,value,s,UCH,,,
+r5,energymgr,quiet_start_timer,Inizio modalita silenziosa 1.12.3,,18,2000,692b,,s,IGN:1,,,,value,s,VTM,,,
+r5,energymgr,quiet_end_timer,Fine modalita silenziosa 1.12.4,,18,2000,6a2b,,s,IGN:1,,,,value,s,VTM,,,
+r5,energymgr,floor_drying_mode,Asciugatura massetto 1.12.5,,18,2000,de28,,s,IGN:1,,,,value,s,UCH,,,
 
 #### ACS
-#MUTO# r9,energymgr,dhw_operation_mode,Modo ACS 1.9.3,,18,2000,d08d,,s,IGN:1,,,,value,s,UCH,0=standard;1=green;2=hc_hp;3=hc_hp_40,,
-r9,energymgr,dhw_max_charge_runtime,Durata massima carica ACS con PDC 1.9.5,,18,2000,d327,,s,IGN:1,,,,value,s,UCH,,min,
-#MUTO# r9,energymgr,dhw_min_ext_temp,Temperatura esterna minima per ACS con PDC 1.5.4,,18,2000,638f,,s,IGN:1,,,,value,s,SIN,10,°C,
+#MUTO# r5,energymgr,dhw_operation_mode,Modo ACS 1.9.3,,18,2000,d08d,,s,IGN:1,,,,value,s,UCH,0=standard;1=green;2=hc_hp;3=hc_hp_40,,
+r5,energymgr,dhw_max_charge_runtime,Durata massima carica ACS con PDC 1.9.5,,18,2000,d327,,s,IGN:1,,,,value,s,UCH,,min,
+#MUTO# r5,energymgr,dhw_min_ext_temp,Temperatura esterna minima per ACS con PDC 1.5.4,,18,2000,638f,,s,IGN:1,,,,value,s,SIN,10,°C,
 
 #### PUFFER
-r9,energymgr,buffer_control_mode,Controllo puffer 20.3.0,,18,2000,d62c,,s,IGN:1,,,,value,s,UCH,0=disabled;1=time_based;2=always_active,,
-#MUTO# r9,energymgr,buffer_reduced_temp,Setpoint ridotto puffer 20.3.1,,18,2000,6e8f,,s,IGN:1,,,,value,s,SIN,10,°C,
+r5,energymgr,buffer_control_mode,Controllo puffer 20.3.0,,18,2000,d62c,,s,IGN:1,,,,value,s,UCH,0=disabled;1=time_based;2=always_active,,
+#MUTO# r5,energymgr,buffer_reduced_temp,Setpoint ridotto puffer 20.3.1,,18,2000,6e8f,,s,IGN:1,,,,value,s,SIN,10,°C,
 
 #### PARAMETRI TRASMESSI DALLA CENTRALINA ogni 30 minuti circa (nessun traffico aggiunto)
 b,energymgr,buffer_settings_temp,Setpoint puffer 20.0.3 e seguenti,13,fe,2020,682e,buffer_sg_ready_temp,,SIN,10,°C,,id_692e,,UIN,==11881,,verifica ID registro,buffer_comfort_temp,,SIN,10,°C,,id_6a2e,,UIN,==11882,,verifica ID registro,buffer_heater_offset,,SIN,10,°C,,id_752e,,UIN,==11893,,verifica ID registro,buffer_cooling_temp,,SIN,10,°C,
-b,energymgr,cleanse_buffer_mode,Antilegionella e carica puffer,13,fe,2020,712b,cleanse_frequency,,UIN,,min,,id_7e2b,,UIN,==11134,,verifica ID registro,cleanse_start,,VTM,,,,id_d12c,,UIN,==11473,,verifica ID registro,buffer_charge_mode,,UCH,0=not_defined;1=partial_1_sensor;2=full_2_sensors,,,id_672e,,UIN,==11879,,verifica ID registro,buffer_hysteresis,,SIN,10,°C,
+b,energymgr,cleanse_buffer_mode,Antilegionella e carica puffer,13,fe,2020,712b,cleanse_frequency,,UIN,,min,,id_7e2b,,UIN,==11134,,verifica ID registro,cleanse_start_timer,,VTM,,,,id_d12c,,UIN,==11473,,verifica ID registro,buffer_charge_mode,,UCH,0=not_defined;1=partial_1_sensor;2=full_2_sensors,,,id_672e,,UIN,==11879,,verifica ID registro,buffer_hysteresis,,SIN,10,°C,
 b,energymgr,cleanse_temp,Temperatura antilegionella,13,fe,2020,7d26,cleanse_temp,,SIN,10,°C,
 b,energymgr,cleanse_max_runtime,Durata massima antilegionella,13,fe,2020,ca2a,cleanse_max_duration,,UCH,,h,
 b,energymgr,buffer_setpoint_mode,Setpoint puffer fisso o variabile 20.0.7,13,fe,2020,1f23,buffer_setpoint_mode,,UCH,0=fixed;1=variable,,
