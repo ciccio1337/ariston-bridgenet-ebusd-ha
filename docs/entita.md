@@ -86,6 +86,31 @@ La potenza `live_power` è quella dichiarata dall'unità esterna: circolatore ed
 
 **Avviamenti di oggi:** se si riavvia Home Assistant o si ricaricano i template mentre il compressore è acceso, il conteggio aumenta di uno. Il totale registrato dalla macchina è in `heatpump_ingnition_cycles`.
 
+## Parametri dei menu (`ariston_menu.csv`)
+
+File facoltativo, in sola lettura. I valori sono quelli letti sulla Elco AEROTOP MONO 11X di prova, il 22 dicembre 2026.
+
+| Messaggio | Menu | Significato | Valore letto |
+|---|---|---|---|
+| `quiet_start_mode`, `quiet_end_mode` | 1.12.3, 1.12.4 | Inizio e fine della modalità silenziosa | 12:15, 12:00 |
+| `pump_prerun_runtime` | 1.6.0 | Prefunzionamento del circolatore | 30 s |
+| `new_attempt_runtime` | 1.6.1 | Attesa prima di una nuova richiesta | 60 s |
+| `pump_overrun_runtime` | 1.6.2 | Post-circolazione | 5 min |
+| `dhw_max_charge_runtime` | 1.9.5 | Durata massima della carica ACS con la pompa | 120 min |
+| `buffer_control_mode` | 20.3.0 | Controllo del puffer: disattivato, a orario, sempre attivo | 2, sempre attivo |
+| `buffer_settings_temp` | 20.0.3 e seguenti | Setpoint del puffer | 32 °C |
+| `buffer_setpoint_mode` | 20.0.7 | Setpoint fisso o variabile | fisso |
+| `cleanse_buffer_mode` | 1.9.7, 1.9.8, 20.0.1, 20.0.2 | Antilegionella (frequenza e ora), tipo di carica e isteresi del puffer | 28860 min, 12:00, 1 sonda, 4 °C |
+| `cleanse_temp`, `cleanse_max_runtime` | 1.23 | Temperatura e durata massima dell'antilegionella | 60 °C, 6 h |
+| `heater_1_status`, `heater_1_hours` | 1.18.5, 1.14.3 | Resistenza elettrica: stato e ore | spenta, 0 h |
+| `heater_ch_stages_mode` | 1.3.1 | Stadi della resistenza | 2 |
+| `room_thermostat_1_status`, `room_thermostat_2_status` | 1.17.0, 1.17.1 | Ingressi dei termostati ambiente | spenti |
+| `safety_thermostat_status` | 13.9.2 | Termostato di sicurezza | chiuso |
+| `floor_drying_mode` | 1.12.5 | Asciugatura del massetto | 0 |
+| `z1_active_mode` | | Modo in uso nelle zone 1-3 | manuale |
+
+I significati vengono da progetti che li hanno confrontati con il pannello; qui sono confermate le risposte, non ancora il confronto voce per voce. Le righe `#MUTO#` del file sono parametri che questa macchina non fornisce.
+
 ## Altre entità utili di ebusd
 
 Non sono nel pacchetto, ma si trovano tra le entità MQTT:

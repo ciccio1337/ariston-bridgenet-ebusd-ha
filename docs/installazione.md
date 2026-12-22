@@ -26,6 +26,7 @@ Copiate questi **tre** file nella cartella dell'add-on:
 - `_templates.csv`
 - `ariston.csv`
 - `ariston_extra.csv`
+- `ariston_menu.csv` (facoltativo: parametri dei menu)
 
 La cartella è `/addon_configs/XXXXXXXX_ebusd/`, dove la prima parte è un codice. Si raggiunge con l'add-on *Samba share* o *Studio Code Server*. Dentro l'add-on corrisponde a `/config/`.
 

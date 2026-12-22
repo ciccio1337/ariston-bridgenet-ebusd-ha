@@ -88,6 +88,12 @@ Con setpoint fisso (`1f23` = 0) la carica parte quando `759e` scende sotto *setp
 
 I numeri di menu possono cambiare con il modello e la versione del software.
 
+## Lettura dei parametri
+
+Su questa centralina (`18`) ebusd ottiene i parametri solo con il comando `2000`: a `2001` arriva una risposta vuota. La pompa (`1e`) invece risponde anche a `2001`. Una risposta `01 00` significa che il registro non esiste.
+
+I registri `c194`-`c794` sono il modo delle zone 1-7: 0 spento, 1 programma orario, 2 manuale. `6247` vale 19 solo a pompa ferma, ma non è chiaro cosa misuri. Quasi tutti gli altri registri senza nome che passano sul bus sono parametri delle zone 4-7.
+
 ## Ancora da capire
 
 `6247`, `6347`, `6447`, `cf9c`, `d79c`, `d1f2`, `d2f2`, `d3f2`, `d3f9`, `ddf2`, `d5f0`, `c046`, `df9c`, `0845`, `1945`, `0af4`, `d346`.

@@ -29,6 +29,7 @@ Dati reali, ripresi meno di un'ora dopo l'installazione: per questo i grafici so
 |---|---|---|
 | `ebusd/` | [`ariston.csv`](ebusd/ariston.csv) | Definizioni principali, dal progetto originale con alcune correzioni |
 | | [`ariston_extra.csv`](ebusd/ariston_extra.csv) | Registri decodificati in questo progetto |
+| | [`ariston_menu.csv`](ebusd/ariston_menu.csv) | Facoltativo: parametri dei menu Sensys, in sola lettura |
 | | [`_templates.csv`](ebusd/_templates.csv) | Tipi di dato usati dagli altri due: **obbligatorio** |
 | | [`opzioni-addon.yaml`](ebusd/opzioni-addon.yaml) | Configurazione dell'add-on |
 | `homeassistant/` | [`packages/ariston_pdc.yaml`](homeassistant/packages/ariston_pdc.yaml) | Sensori con nomi stabili, COP, contatori |
@@ -67,7 +68,7 @@ Altri impianti BridgeNet (Ariston, Chaffoteaux, Elco) possono avere registri div
 ## Crediti e licenza
 
 - `ariston.csv` e `_templates.csv` derivano da [wrongisthenewright/ebusd-configuration-ariston-bridgenet](https://github.com/wrongisthenewright/ebusd-configuration-ariston-bridgenet). Senza quel lavoro questo progetto non esisterebbe.
-- Per confrontare i registri sono stati utili [koszoaron/ebusd-ariston-nimbus](https://github.com/koszoaron/ebusd-ariston-nimbus), [claytonn73/ariston-nimbus-ebusd](https://github.com/claytonn73/ariston-nimbus-ebusd), [gatisvil/nimbus-flex-ebusd](https://github.com/gatisvil/nimbus-flex-ebusd), [SietseWijnker/atag-energion-ebusd](https://github.com/SietseWijnker/atag-energion-ebusd) e [ysard/ebusd_configuration_chaffoteaux_bridgenet](https://github.com/ysard/ebusd_configuration_chaffoteaux_bridgenet).
+- Per confrontare i registri sono stati utili [koszoaron/ebusd-ariston-nimbus](https://github.com/koszoaron/ebusd-ariston-nimbus), [claytonn73/ariston-nimbus-ebusd](https://github.com/claytonn73/ariston-nimbus-ebusd), [gigg0at/ebusd-elco-mono2](https://github.com/gigg0at/ebusd-elco-mono2), [gatisvil/nimbus-flex-ebusd](https://github.com/gatisvil/nimbus-flex-ebusd), [SietseWijnker/atag-energion-ebusd](https://github.com/SietseWijnker/atag-energion-ebusd) e [ysard/ebusd_configuration_chaffoteaux_bridgenet](https://github.com/ysard/ebusd_configuration_chaffoteaux_bridgenet).
 - Analisi dei log e documentazione realizzate con l'aiuto di Claude (Anthropic).
 
 Licenza [GPL-3.0](LICENSE), la stessa del progetto originale.

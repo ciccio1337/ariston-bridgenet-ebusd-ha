@@ -18,6 +18,7 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `cool_LWT_temp_offset` | HP Cooling LWT Correction | valore (°C) | `7f2b` | lettura | ✔ |
 | `coolat_data` | Heatpump Coolant Data | `LWT_temp` (°C), `EWT_temp` (°C), `evaporator_temp` (°C), `coolant_temp` (°C) | `7610771079107117` | intercettato | ✔ |
 | `heat_LWT_offset` | HP Heating LWT Correction | valore (°C) | `7d2b` | lettura |  |
+| `heater_config_mode` | Configurazione resistenza PDC 13.2.1 | `value` | `1c23` | lettura | ✔ |
 | `heatpump_3way_valve_dhw_heat` | HP 3Way valve | valore | `0601` | lettura |  |
 | `heatpump_3way_valve_heat_cool` | HP 3Way valve | valore | `0701` | lettura |  |
 | `heatpump_4way_valve_state` | Heatpump 4Way Valve State | valore | `1345` | lettura |  |
@@ -67,6 +68,7 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `pump_min_pwm` | HP Pump Min PWM | valore (pct) | `d22c` | lettura |  |
 | `pump_operation` | Pump Operation | valore | `c32a` | lettura, scrittura |  |
 | `quiet_mode_status` | Modalita' silenziosa attiva | `quiet_mode` | `0b45` | intercettato | ✔ |
+| `safety_thermostat_status` | Termostato di sicurezza 13.9.2 | `value` | `0316` | lettura | ✔ |
 | `silent_mode` | Silent Mode | valore | `0320` | lettura, scrittura | ✔ |
 | `water_pump_info` | Heatpump Water Pump Data | `main_pump_status`, `heat_dhw_valve_mode` | `c2000601` | intercettato |  |
 
@@ -84,8 +86,15 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `boiler_disable_ext_temp_threshold` | Boiler disable ext. temp threshold | valore (°C) | `7126` | lettura, scrittura | ✔ |
 | `boiler_estimated_cost` | Boiler Current Calculated Cost | valore (c€) | `7247` | lettura |  |
 | `buffer_charge_hours` | Ore carica puffer | `heating` (h), `cooling` (h) | `5ad15bd1` | lettura | ✔ |
+| `buffer_control_mode` | Controllo puffer 20.3.0 | `value` | `d62c` | lettura | ✔ |
+| `buffer_enabled_mode` | Attivazione puffer 20.0.0 | `unk_0f20`, `unk_0f23`, `unk_1023`, `buffer_enabled` | `0f20` | broadcast | ✔ |
 | `buffer_request_status` | Richiesta carica puffer | `buffer_request` | `1b45` | broadcast | ✔ |
+| `buffer_setpoint_mode` | Setpoint puffer fisso o variabile 20.0.7 | `buffer_setpoint_mode` | `1f23` | broadcast | ✔ |
+| `buffer_settings_temp` | Setpoint puffer 20.0.3 e seguenti | `buffer_sg_ready_temp` (°C), `buffer_comfort_temp` (°C), `buffer_heater_offset` (°C), `buffer_cooling_temp` (°C) | `682e` | broadcast | ✔ |
 | `buffer_temp_status` | Temperatura puffer | `buffer_charging`, `buffer_temp` (°C) | `d99c` | broadcast | ✔ |
+| `cleanse_buffer_mode` | Antilegionella e carica puffer | `cleanse_frequency` (min), `cleanse_start`, `buffer_charge_mode`, `buffer_hysteresis` (°C) | `712b` | broadcast | ✔ |
+| `cleanse_max_runtime` | Durata massima antilegionella | `cleanse_max_duration` (h) | `ca2a` | broadcast | ✔ |
+| `cleanse_temp` | Temperatura antilegionella | `cleanse_temp` (°C) | `7d26` | broadcast | ✔ |
 | `config_version_counter` | System Configuration Change Counter | valore | `d140` | lettura | ✔ |
 | `cool_anticycle_time` | HP Cooling Anticycle Delay | valore (min) | `d927` | lettura |  |
 | `cool_slope` | Cooling Slope | `z1_cool_slope`, `z2_cool_slope`, `z3_cool_slope` | `7577` | broadcast |  |
@@ -100,6 +109,7 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `dhw_economy_temp` | DHW Economy Temp | valore (°C) | `6226` | broadcast, lettura, scrittura | ✔ |
 | `dhw_info_3` | DHW Temp Info | `dhw_comfort_temp` (°C), `dhw_reduced_temp` (°C) | `6126` | broadcast |  |
 | `dhw_level_status` | Livello ACS attivo | `unk_d346`, `dhw_level` | `d346` | broadcast | ✔ |
+| `dhw_max_charge_runtime` | Durata massima carica ACS con PDC 1.9.5 | `value` (min) | `d327` | lettura | ✔ |
 | `dhw_pv_delta_t_setp` | PV Delta T DHW setpoint temp | valore (°C) | `762d` | lettura |  |
 | `dhw_status` | DHW Status | valore | `0220` | broadcast, scrittura | ✔ |
 | `dhw_store_temp` | DHW Storage Water Temp | valore (°C) | `7017` | lettura | ✔ |
@@ -119,6 +129,7 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `ext_boiler_dhw_efficiency` | Hybrid external boiler DHW eff | valore | `762e` | lettura |  |
 | `ext_boiler_heat_efficiency` | Hybrid external boiler heating eff | valore | `782d` | lettura |  |
 | `ext_temp` | External Temp | valore (°C) | `7647` | broadcast | ✔ |
+| `floor_drying_mode` | Asciugatura massetto 1.12.5 | `value` | `de28` | lettura | ✔ |
 | `flow_setpoint_temp` | Ritorno e setpoint mandata | `return_temp` (°C), `flow_setpoint` (°C) | `769e` | broadcast | ✔ |
 | `gas_cost` | Hybrid system gas cost €c-kwh | valore (c€) | `642b` | lettura, scrittura |  |
 | `gas_electric_energy_ratio` | Hybrid gas vs electric energy ratio | valore | `682b` | lettura | ✔ |
@@ -130,6 +141,9 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `heat_slope` | Heating Slope | `z1_heat_slope`, `z2_heat_slope`, `z3_heat_slope` | `6a71` | broadcast |  |
 | `heat_temp_range` | Heating Temp Range | `z1_heat_range`, `z2_heat_range`, `z3_heat_range` | `0081` | broadcast | ✔ |
 | `heat_therm_type_selection` | Heating Thermolregulation Type | `z1_therm_type`, `z2_therm_type`, `z3_therm_type` | `c079` | broadcast |  |
+| `heater_1_hours` | Ore resistenza 1 1.14.3 | `value` (h) | `51d1` | lettura | ✔ |
+| `heater_1_status` | Resistenza riscaldamento 1 1.18.5 | `value` | `1403` | lettura | ✔ |
+| `heater_ch_stages_mode` | Stadi resistenza riscaldamento 1.3.1 | `value` | `dd28` | lettura | ✔ |
 | `heating_mode` | Heating Mode | valore | `c728` | lettura | ✔ |
 | `heating_status` | Heating Status | valore | `0120` | broadcast, scrittura | ✔ |
 | `heatpump_and_boiler_operating_hours` | Heatpump and Boiler Combined Operating Hours | valore (h) | `4ed1` | lettura | ✔ |
@@ -157,11 +171,19 @@ Generato dai file CSV. Le descrizioni in inglese vengono dal progetto originale.
 | `live_6f96` | Setpoint 6f96/6197/6297 | `temp_6f96` (°C), `temp_6197` (°C), `temp_6297` (°C) | `6f96` | broadcast |  |
 | `live_d1f2` | Registri d1f2/d2f2/d3f2 | `unk_d1f2`, `unk_d2f2`, `unk_d3f2` | `d1f2` | broadcast |  |
 | `live_status` | Stato live (pompa principale / stato sistema) | `main_pump_live`, `em_phase`, `hybrid_status_live` | `c200` | broadcast | ✔ |
+| `new_attempt_runtime` | Attesa nuova richiesta 1.6.1 | `value` (s) | `d627` | lettura | ✔ |
 | `night_temp_settings` |  | `Param_6277_UIN` (°C), `z1_night_temp` (°C), `z2_night_temp` (°C), `z3_night_temp` (°C) | `6277` | broadcast | ✔ |
 | `protech_anode` | ProTech Anode | valore | `0d23` | lettura |  |
 | `pump_antiblock` | Pump Antiblocking | valore | `1823` | lettura |  |
+| `pump_overrun_runtime` | Post-circolazione 1.6.2 | `value` (min) | `d727` | lettura | ✔ |
+| `pump_prerun_runtime` | Prefunzionamento circolatore 1.6.0 | `value` (s) | `d527` | lettura | ✔ |
 | `pv_electric_cost` | Hybrid system PV electric cost €c-kwh | valore (c€) | `662b` | lettura, scrittura |  |
+| `quiet_end_mode` | Fine modalita silenziosa 1.12.4 | `value` | `6a2b` | lettura | ✔ |
+| `quiet_start_mode` | Inizio modalita silenziosa 1.12.3 | `value` | `692b` | lettura | ✔ |
+| `room_thermostat_1_status` | Termostato ambiente 1 1.17.0 | `value` | `011f` | lettura | ✔ |
+| `room_thermostat_2_status` | Termostato ambiente 2 1.17.1 | `value` | `021f` | lettura | ✔ |
 | `setpoint_temp` | Current Setpoint Temp | `z1_setpoint_temp` (°C), `z2_setpoint_temp` (°C), `z3_setpoint_temp` (°C) | `6996` | broadcast | ✔ |
+| `z1_active_mode` | Modo zona 1 in uso | `z1_mode`, `z2_mode`, `z3_mode` | `c194` | broadcast | ✔ |
 | `z1_cool_offset` | Z1 Cool Thermoreg Offset | valore | `7571` | broadcast, lettura |  |
 | `z1_cool_setpoint_temp_set` | Z1 Cooling Forced Setpoint Temp | valore (°C) | `7071` | broadcast, lettura, scrittura | ✔ |
 | `z1_cool_slope` | Z1 Cool Thermoreg Slope | valore | `7671` | lettura |  |
