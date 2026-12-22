@@ -1,0 +1,17 @@
+# Configurazione dell'add-on eBUSd (versione 26.x).
+# Add-on > eBUSd > Configurazione > tre puntini > Modifica in YAML
+# Sostituire INDIRIZZO_ADATTATORE con l'IP del proprio adattatore eBUS.
+network_device: "ens:INDIRIZZO_ADATTATORE:9999"
+seed_mqtt_cfg: false
+commandline_options:
+  - "--scanconfig"
+  - "--configpath=/config/"
+  - "--mqttjson"
+  - "--mqttint=/etc/ebusd/mqtt-hassio.cfg"
+  - "--mqtttopic=ebusd"
+  # nasconde in HA i campi tecnici id_xxxx, usati solo per verificare i messaggi
+  - "--mqttvar=filter-non-field=^sensor$|^id_"
+  # crea in HA anche mandata, ritorno, pressioni e altri messaggi esclusi dal filtro
+  # predefinito: senza questa riga il COP non si puo' calcolare
+  - "--mqttvar=filter-name+=|coolat_data|pressure|flowmeter|cycles|fan|heater|compr_current|last_error|z1_heat_slope|z1_heat_offset"
+sqlite_retention_days: 10

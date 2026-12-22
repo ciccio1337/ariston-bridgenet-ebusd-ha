@@ -1,0 +1,5 @@
+# Log del bus: possono contenere password MQTT, indirizzi e numeri di serie
+*.log
+raw*
+*.bak*
+secrets.yaml

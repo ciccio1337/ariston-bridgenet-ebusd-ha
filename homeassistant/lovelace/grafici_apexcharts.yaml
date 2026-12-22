@@ -1,0 +1,161 @@
+# Pannello "Grafici avanzati" per pompa di calore Ariston BridgeNet.
+# Richiede homeassistant/packages/ariston_pdc.yaml e la scheda "apexcharts-card" installata da HACS.
+# Uso: Impostazioni > Plance > Aggiungi plancia > Nuova plancia da zero, poi
+# matita > tre puntini > Editor di configurazione testuale, e incollare tutto il file.
+views:
+  - title: "Grafici"
+    path: grafici
+    icon: "mdi:chart-areaspline"
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: "custom:apexcharts-card"
+            header:
+              show: true
+              title: "Cicli del compressore"
+              show_states: true
+              colorize_states: true
+            graph_span: "12h"
+            yaxis:
+              - id: t
+                min: 15
+                max: 65
+              - id: hz
+                opposite: true
+                min: 0
+                max: 120
+            series:
+              - entity: sensor.pdc_mandata
+                name: "Mandata"
+                color: "#e53935"
+                yaxis_id: t
+                stroke_width: 2
+                group_by:
+                  func: avg
+                  duration: "2min"
+              - entity: sensor.pdc_ritorno
+                name: "Ritorno"
+                color: "#1e88e5"
+                yaxis_id: t
+                stroke_width: 2
+                group_by:
+                  func: avg
+                  duration: "2min"
+              - entity: sensor.pdc_temperatura_puffer
+                name: "Puffer"
+                color: "#fb8c00"
+                yaxis_id: t
+                stroke_width: 2
+                group_by:
+                  func: avg
+                  duration: "2min"
+              - entity: sensor.pdc_frequenza_compressore
+                name: "Compressore"
+                color: "#8e24aa"
+                yaxis_id: hz
+                stroke_width: 2
+                type: area
+                opacity: 0.25
+                group_by:
+                  func: max
+                  duration: "1min"
+                curve: stepline
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: "custom:apexcharts-card"
+            header:
+              show: true
+              title: "Potenza e COP"
+              show_states: true
+              colorize_states: true
+            graph_span: "24h"
+            yaxis:
+              - id: w
+                min: 0
+              - id: cop
+                opposite: true
+                min: 0
+                max: 10
+            series:
+              - entity: sensor.pdc_potenza_termica
+                name: "Termica"
+                color: "#e53935"
+                yaxis_id: w
+                stroke_width: 2
+                type: area
+                opacity: 0.25
+                group_by:
+                  func: avg
+                  duration: "5min"
+              - entity: sensor.pdc_potenza_elettrica
+                name: "Elettrica"
+                color: "#fdd835"
+                yaxis_id: w
+                stroke_width: 2
+                group_by:
+                  func: avg
+                  duration: "5min"
+              - entity: sensor.pdc_cop_istantaneo
+                name: "COP"
+                color: "#43a047"
+                yaxis_id: cop
+                stroke_width: 2
+                group_by:
+                  func: avg
+                  duration: "10min"
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: "custom:apexcharts-card"
+            header:
+              show: true
+              title: "COP giornaliero"
+              show_states: true
+              colorize_states: true
+            graph_span: "30d"
+            yaxis:
+              - id: c
+                min: 0
+                max: 8
+            series:
+              - entity: sensor.pdc_cop_giornaliero
+                name: "COP"
+                color: "#43a047"
+                yaxis_id: c
+                stroke_width: 2
+                type: column
+                statistics:
+                  type: max
+                  period: day
+                  align: start
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: "custom:apexcharts-card"
+            header:
+              show: true
+              title: "Avviamenti al giorno"
+              show_states: true
+              colorize_states: true
+            graph_span: "30d"
+            yaxis:
+              - id: n
+                min: 0
+            series:
+              - entity: sensor.pdc_avviamenti_oggi
+                name: "Avviamenti"
+                color: "#8e24aa"
+                yaxis_id: n
+                stroke_width: 2
+                type: column
+                group_by:
+                  func: max
+                  duration: "1d"
+            grid_options:
+              columns: full

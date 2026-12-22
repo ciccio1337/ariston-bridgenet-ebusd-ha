@@ -1,0 +1,826 @@
+# ==============================================================================
+# Pompa di calore Ariston BridgeNet: sensori con nomi stabili, COP, statistiche
+# ==============================================================================
+# Copiare in /config/packages/ e in configuration.yaml avere:
+#
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# I pannelli di homeassistant/lovelace usano SOLO i sensori creati qui (sensor.pdc_*).
+# Home Assistant assegna alle entita' ebusd nomi diversi secondo la versione e
+# l'installazione: ogni sensore prova i nomi possibili e usa il primo che ha un valore.
+# Se il vostro nome e' ancora diverso, basta aggiungerlo alla lista "n" del sensore.
+# ==============================================================================
+
+template:
+  - sensor:
+      # ---------- Valori letti dal bus ----------
+      - name: "PDC potenza elettrica"
+        unique_id: pdc_potenza_elettrica
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_power',
+            'sensor.ebusd_heatpump_live_power',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_power'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_power',
+            'sensor.ebusd_heatpump_live_power',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_power'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC mandata"
+        unique_id: pdc_mandata
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: "mdi:thermometer-chevron-up"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_coolat_data_lwt_temp',
+            'sensor.ebusd_heatpump_coolat_data_lwt_temp',
+            'sensor.ebusd_heatpump_ebusd_heatpump_coolat_data_lwt_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_coolat_data_lwt_temp',
+            'sensor.ebusd_heatpump_coolat_data_lwt_temp',
+            'sensor.ebusd_heatpump_ebusd_heatpump_coolat_data_lwt_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC ritorno"
+        unique_id: pdc_ritorno
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: "mdi:thermometer-chevron-down"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_coolat_data_ewt_temp',
+            'sensor.ebusd_heatpump_coolat_data_ewt_temp',
+            'sensor.ebusd_heatpump_ebusd_heatpump_coolat_data_ewt_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_coolat_data_ewt_temp',
+            'sensor.ebusd_heatpump_coolat_data_ewt_temp',
+            'sensor.ebusd_heatpump_ebusd_heatpump_coolat_data_ewt_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC mandata richiesta"
+        unique_id: pdc_mandata_richiesta
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: "mdi:target"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_hp_request_status_lwt_target',
+            'sensor.ebusd_heatpump_hp_request_status_lwt_target',
+            'sensor.ebusd_heatpump_ebusd_heatpump_hp_request_status_lwt_target'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_hp_request_status_lwt_target',
+            'sensor.ebusd_heatpump_hp_request_status_lwt_target',
+            'sensor.ebusd_heatpump_ebusd_heatpump_hp_request_status_lwt_target'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC portata acqua"
+        unique_id: pdc_portata_acqua
+        unit_of_measurement: "L/min"
+        device_class: volume_flow_rate
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_status_hp_flow_live',
+            'sensor.ebusd_heatpump_live_status_hp_flow_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_status_hp_flow_live'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_status_hp_flow_live',
+            'sensor.ebusd_heatpump_live_status_hp_flow_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_status_hp_flow_live'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC frequenza compressore"
+        unique_id: pdc_frequenza_compressore
+        unit_of_measurement: "Hz"
+        device_class: frequency
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_status_hp_compr_freq_live',
+            'sensor.ebusd_heatpump_live_status_hp_compr_freq_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_status_hp_compr_freq_live'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_status_hp_compr_freq_live',
+            'sensor.ebusd_heatpump_live_status_hp_compr_freq_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_status_hp_compr_freq_live'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC limite compressore"
+        unique_id: pdc_limite_compressore
+        unit_of_measurement: "%"
+        state_class: measurement
+        icon: "mdi:speedometer"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_hp_request_status_compr_limit',
+            'sensor.ebusd_heatpump_hp_request_status_compr_limit',
+            'sensor.ebusd_heatpump_ebusd_heatpump_hp_request_status_compr_limit'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_hp_request_status_compr_limit',
+            'sensor.ebusd_heatpump_hp_request_status_compr_limit',
+            'sensor.ebusd_heatpump_ebusd_heatpump_hp_request_status_compr_limit'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC temperatura aspirazione"
+        unique_id: pdc_temperatura_aspirazione
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_compressor_temp_suction_temp_live',
+            'sensor.ebusd_heatpump_live_compressor_temp_suction_temp_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_compressor_temp_suction_temp_live'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_compressor_temp_suction_temp_live',
+            'sensor.ebusd_heatpump_live_compressor_temp_suction_temp_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_compressor_temp_suction_temp_live'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC temperatura scarico"
+        unique_id: pdc_temperatura_scarico
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_compressor_temp_discharge_temp_live',
+            'sensor.ebusd_heatpump_live_compressor_temp_discharge_temp_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_compressor_temp_discharge_temp_live'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_compressor_temp_discharge_temp_live',
+            'sensor.ebusd_heatpump_live_compressor_temp_discharge_temp_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_compressor_temp_discharge_temp_live'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC temperatura evaporatore"
+        unique_id: pdc_temperatura_evaporatore
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_coolat_data_evaporator_temp',
+            'sensor.ebusd_heatpump_coolat_data_evaporator_temp',
+            'sensor.ebusd_heatpump_ebusd_heatpump_coolat_data_evaporator_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_coolat_data_evaporator_temp',
+            'sensor.ebusd_heatpump_coolat_data_evaporator_temp',
+            'sensor.ebusd_heatpump_ebusd_heatpump_coolat_data_evaporator_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC pressione evaporazione"
+        unique_id: pdc_pressione_evaporazione
+        unit_of_measurement: "bar"
+        device_class: pressure
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_heatpump_evap_pressure',
+            'sensor.ebusd_heatpump_heatpump_evap_pressure',
+            'sensor.ebusd_heatpump_ebusd_heatpump_heatpump_evap_pressure'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_heatpump_evap_pressure',
+            'sensor.ebusd_heatpump_heatpump_evap_pressure',
+            'sensor.ebusd_heatpump_ebusd_heatpump_heatpump_evap_pressure'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC pressione condensazione"
+        unique_id: pdc_pressione_condensazione
+        unit_of_measurement: "bar"
+        device_class: pressure
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_heatpump_cond_pressure',
+            'sensor.ebusd_heatpump_heatpump_cond_pressure',
+            'sensor.ebusd_heatpump_ebusd_heatpump_heatpump_cond_pressure'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_heatpump_cond_pressure',
+            'sensor.ebusd_heatpump_heatpump_cond_pressure',
+            'sensor.ebusd_heatpump_ebusd_heatpump_heatpump_cond_pressure'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC temperatura esterna"
+        unique_id: pdc_temperatura_esterna
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_ext_temp',
+            'sensor.ebusd_energymgr_ext_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_ext_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_ext_temp',
+            'sensor.ebusd_energymgr_ext_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_ext_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC temperatura puffer"
+        unique_id: pdc_temperatura_puffer
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_buffer_temp_status_buffer_temp',
+            'sensor.ebusd_energymgr_buffer_temp_status_buffer_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_buffer_temp_status_buffer_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_buffer_temp_status_buffer_temp',
+            'sensor.ebusd_energymgr_buffer_temp_status_buffer_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_buffer_temp_status_buffer_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC temperatura ACS"
+        unique_id: pdc_temperatura_acs
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: "mdi:water-thermometer"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_dhw_store_temp',
+            'sensor.ebusd_energymgr_dhw_store_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_dhw_store_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_dhw_store_temp',
+            'sensor.ebusd_energymgr_dhw_store_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_dhw_store_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC obiettivo ACS"
+        unique_id: pdc_obiettivo_acs
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: "mdi:target"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_dhw_current_target_temp',
+            'sensor.ebusd_energymgr_dhw_current_target_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_dhw_current_target_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_dhw_current_target_temp',
+            'sensor.ebusd_energymgr_dhw_current_target_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_dhw_current_target_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC temperatura zona 1"
+        unique_id: pdc_temperatura_zona_1
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_z1_room_temp',
+            'sensor.ebusd_energymgr_z1_room_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_z1_room_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_z1_room_temp',
+            'sensor.ebusd_energymgr_z1_room_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_z1_room_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC setpoint zona 1"
+        unique_id: pdc_setpoint_zona_1
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: "mdi:target"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_z1_setpoint_temp',
+            'sensor.ebusd_energymgr_z1_setpoint_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_z1_setpoint_temp'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_z1_setpoint_temp',
+            'sensor.ebusd_energymgr_z1_setpoint_temp',
+            'sensor.ebusd_energymgr_ebusd_energymgr_z1_setpoint_temp'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC energia riscaldamento"
+        unique_id: pdc_energia_riscaldamento
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_energy_heating',
+            'sensor.ebusd_energymgr_energy_heating',
+            'sensor.ebusd_energymgr_ebusd_energymgr_energy_heating'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_energy_heating',
+            'sensor.ebusd_energymgr_energy_heating',
+            'sensor.ebusd_energymgr_ebusd_energymgr_energy_heating'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC energia ACS"
+        unique_id: pdc_energia_acs
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_energy_dhw',
+            'sensor.ebusd_energymgr_energy_dhw',
+            'sensor.ebusd_energymgr_ebusd_energymgr_energy_dhw'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_energy_dhw',
+            'sensor.ebusd_energymgr_energy_dhw',
+            'sensor.ebusd_energymgr_ebusd_energymgr_energy_dhw'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC energia raffrescamento"
+        unique_id: pdc_energia_raffrescamento
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_energy_cooling',
+            'sensor.ebusd_energymgr_energy_cooling',
+            'sensor.ebusd_energymgr_ebusd_energymgr_energy_cooling'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_energy_cooling',
+            'sensor.ebusd_energymgr_energy_cooling',
+            'sensor.ebusd_energymgr_ebusd_energymgr_energy_cooling'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC ore totali"
+        unique_id: pdc_ore_totali
+        unit_of_measurement: "h"
+        state_class: total_increasing
+        icon: "mdi:timer-outline"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_heatpump_only_op_hours',
+            'sensor.ebusd_energymgr_heatpump_only_op_hours',
+            'sensor.ebusd_energymgr_ebusd_energymgr_heatpump_only_op_hours'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_heatpump_only_op_hours',
+            'sensor.ebusd_energymgr_heatpump_only_op_hours',
+            'sensor.ebusd_energymgr_ebusd_energymgr_heatpump_only_op_hours'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC ore ACS"
+        unique_id: pdc_ore_acs
+        unit_of_measurement: "h"
+        state_class: total_increasing
+        icon: "mdi:timer-outline"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_heatpump_dhw_buffer_op_hours',
+            'sensor.ebusd_energymgr_heatpump_dhw_buffer_op_hours',
+            'sensor.ebusd_energymgr_ebusd_energymgr_heatpump_dhw_buffer_op_hours'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_heatpump_dhw_buffer_op_hours',
+            'sensor.ebusd_energymgr_heatpump_dhw_buffer_op_hours',
+            'sensor.ebusd_energymgr_ebusd_energymgr_heatpump_dhw_buffer_op_hours'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC ore carica puffer"
+        unique_id: pdc_ore_carica_puffer
+        unit_of_measurement: "h"
+        state_class: total_increasing
+        icon: "mdi:timer-outline"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_buffer_charge_hours_heating',
+            'sensor.ebusd_energymgr_buffer_charge_hours_heating',
+            'sensor.ebusd_energymgr_ebusd_energymgr_buffer_charge_hours_heating'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_buffer_charge_hours_heating',
+            'sensor.ebusd_energymgr_buffer_charge_hours_heating',
+            'sensor.ebusd_energymgr_ebusd_energymgr_buffer_charge_hours_heating'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC ore sbrinamento"
+        unique_id: pdc_ore_sbrinamento
+        unit_of_measurement: "h"
+        state_class: total_increasing
+        icon: "mdi:timer-outline"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_heatpump_defrost_op_hours',
+            'sensor.ebusd_energymgr_heatpump_defrost_op_hours',
+            'sensor.ebusd_energymgr_ebusd_energymgr_heatpump_defrost_op_hours'] %}
+          {{ states(n | select('has_value') | first | default('sensor.nessuno')) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_heatpump_defrost_op_hours',
+            'sensor.ebusd_energymgr_heatpump_defrost_op_hours',
+            'sensor.ebusd_energymgr_ebusd_energymgr_heatpump_defrost_op_hours'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC modo"
+        unique_id: pdc_modo
+        icon: "mdi:heat-pump"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_status_hp_mode_live',
+            'sensor.ebusd_heatpump_live_status_hp_mode_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_status_hp_mode_live'] %}
+          {% set v = states(n | select('has_value') | first | default('sensor.nessuno')) %}
+          {% set t = {
+            'OFF': 'Spenta',
+            'Stand_by': 'Standby',
+            'Cooling': 'Raffrescamento',
+            'Heating': 'Riscaldamento',
+            'Heating_boost': 'Riscaldamento boost',
+            'Cooling_boost': 'Raffrescamento boost',
+            'Defrost': 'Sbrinamento',
+            'Antifreeze': 'Antigelo',
+            'Timeguard': 'Pausa di protezione',
+            'System_error': 'Errore',
+            'Overtemp_prot': 'Protezione temperatura',
+            'Idle_no_request': 'Ferma senza richiesta'} %}
+          {{ t.get(v, v) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_status_hp_mode_live',
+            'sensor.ebusd_heatpump_live_status_hp_mode_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_status_hp_mode_live'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC stato compressore"
+        unique_id: pdc_stato_compressore
+        icon: "mdi:engine"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_status_hp_compr_state_live',
+            'sensor.ebusd_heatpump_live_status_hp_compr_state_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_status_hp_compr_state_live'] %}
+          {% set v = states(n | select('has_value') | first | default('sensor.nessuno')) %}
+          {% set t = {
+            'stopping': 'In arresto',
+            'standby': 'Standby',
+            'timeguard': 'Pausa di protezione',
+            'starting': 'In avvio',
+            'start_ramp_1': 'In avvio',
+            'start_ramp_2': 'In avvio',
+            'running': 'In funzione',
+            'defrost': 'Sbrinamento',
+            'idle': 'Fermo'} %}
+          {{ t.get(v, v) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_live_status_hp_compr_state_live',
+            'sensor.ebusd_heatpump_live_status_hp_compr_state_live',
+            'sensor.ebusd_heatpump_ebusd_heatpump_live_status_hp_compr_state_live'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC fase"
+        unique_id: pdc_fase
+        icon: "mdi:state-machine"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_live_status_em_phase',
+            'sensor.ebusd_energymgr_live_status_em_phase',
+            'sensor.ebusd_energymgr_ebusd_energymgr_live_status_em_phase'] %}
+          {% set v = states(n | select('has_value') | first | default('sensor.nessuno')) %}
+          {% set t = {
+            'dhw': 'ACS',
+            'dhw_end': 'Fine ACS',
+            'pump_overrun': 'Post-circolazione',
+            'pump_only': 'Solo circolatore',
+            'heating_first_hour': 'Riscaldamento (prima ora)',
+            'heating': 'Riscaldamento',
+            'pump_starting': 'Avvio circolatore',
+            'idle': 'Ferma',
+            'request_pending': 'Richiesta in attesa'} %}
+          {{ t.get(v, v) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_live_status_em_phase',
+            'sensor.ebusd_energymgr_live_status_em_phase',
+            'sensor.ebusd_energymgr_ebusd_energymgr_live_status_em_phase'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC carica puffer"
+        unique_id: pdc_carica_puffer
+        icon: "mdi:storage-tank"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_buffer_temp_status_buffer_charging',
+            'sensor.ebusd_energymgr_buffer_temp_status_buffer_charging',
+            'sensor.ebusd_energymgr_ebusd_energymgr_buffer_temp_status_buffer_charging'] %}
+          {% set v = states(n | select('has_value') | first | default('sensor.nessuno')) %}
+          {% set t = {
+            'on': 'Sì',
+            'off': 'No',
+            'yes': 'Sì',
+            'no': 'No'} %}
+          {{ t.get(v, v) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_buffer_temp_status_buffer_charging',
+            'sensor.ebusd_energymgr_buffer_temp_status_buffer_charging',
+            'sensor.ebusd_energymgr_ebusd_energymgr_buffer_temp_status_buffer_charging'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC richiesta puffer"
+        unique_id: pdc_richiesta_puffer
+        icon: "mdi:storage-tank-outline"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_buffer_request_status',
+            'sensor.ebusd_energymgr_buffer_request_status',
+            'sensor.ebusd_energymgr_ebusd_energymgr_buffer_request_status'] %}
+          {% set v = states(n | select('has_value') | first | default('sensor.nessuno')) %}
+          {% set t = {
+            'on': 'Sì',
+            'off': 'No',
+            'yes': 'Sì',
+            'no': 'No'} %}
+          {{ t.get(v, v) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_buffer_request_status',
+            'sensor.ebusd_energymgr_buffer_request_status',
+            'sensor.ebusd_energymgr_ebusd_energymgr_buffer_request_status'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC livello ACS"
+        unique_id: pdc_livello_acs
+        icon: "mdi:water-boiler"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_dhw_level_status_dhw_level',
+            'sensor.ebusd_energymgr_dhw_level_status_dhw_level',
+            'sensor.ebusd_energymgr_ebusd_energymgr_dhw_level_status_dhw_level'] %}
+          {% set v = states(n | select('has_value') | first | default('sensor.nessuno')) %}
+          {% set t = {
+            'economy': 'Economy',
+            'comfort': 'Comfort'} %}
+          {{ t.get(v, v) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_dhw_level_status_dhw_level',
+            'sensor.ebusd_energymgr_dhw_level_status_dhw_level',
+            'sensor.ebusd_energymgr_ebusd_energymgr_dhw_level_status_dhw_level'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC modalità silenziosa"
+        unique_id: pdc_modalita_silenziosa
+        icon: "mdi:volume-off"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_quiet_mode_status_quiet_mode',
+            'sensor.ebusd_heatpump_quiet_mode_status_quiet_mode',
+            'sensor.ebusd_heatpump_ebusd_heatpump_quiet_mode_status_quiet_mode'] %}
+          {% set v = states(n | select('has_value') | first | default('sensor.nessuno')) %}
+          {% set t = {
+            'on': 'Sì',
+            'off': 'No',
+            'yes': 'Sì',
+            'no': 'No'} %}
+          {{ t.get(v, v) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_heatpump_quiet_mode_status_quiet_mode',
+            'sensor.ebusd_heatpump_quiet_mode_status_quiet_mode',
+            'sensor.ebusd_heatpump_ebusd_heatpump_quiet_mode_status_quiet_mode'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      - name: "PDC circolatore"
+        unique_id: pdc_circolatore
+        icon: "mdi:pump"
+        state: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_live_status_main_pump_live',
+            'sensor.ebusd_energymgr_live_status_main_pump_live',
+            'sensor.ebusd_energymgr_ebusd_energymgr_live_status_main_pump_live'] %}
+          {% set v = states(n | select('has_value') | first | default('sensor.nessuno')) %}
+          {% set t = {
+            'on': 'Acceso',
+            'off': 'Spento'} %}
+          {{ t.get(v, v) }}
+        availability: >-
+          {% set n = [
+            'sensor.heating_ebusd_energymgr_live_status_main_pump_live',
+            'sensor.ebusd_energymgr_live_status_main_pump_live',
+            'sensor.ebusd_energymgr_ebusd_energymgr_live_status_main_pump_live'] %}
+          {{ n | select('has_value') | list | count > 0 }}
+
+      # ---------- Valori calcolati ----------
+      # Potenza termica = portata (L/min) x 4186/60 x (mandata - ritorno).
+      # A compressore fermo vale 0: le due sonde differiscono di circa 0,5 gradi
+      # anche senza produzione di calore. Negli sbrinamenti e in raffrescamento e' negativa.
+      - name: "PDC delta T"
+        unique_id: pdc_delta_t
+        unit_of_measurement: "K"
+        state_class: measurement
+        icon: "mdi:thermometer-lines"
+        state: >-
+          {{ (states('sensor.pdc_mandata') | float(0) - states('sensor.pdc_ritorno') | float(0)) | round(1) }}
+        availability: >-
+          {{ has_value('sensor.pdc_mandata') and has_value('sensor.pdc_ritorno') }}
+
+      - name: "PDC potenza termica"
+        unique_id: pdc_potenza_termica
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        state: >-
+          {% set q = states('sensor.pdc_portata_acqua') | float(0) %}
+          {% set d = states('sensor.pdc_mandata') | float(0) - states('sensor.pdc_ritorno') | float(0) %}
+          {{ (q * 69.77 * d) | round(0) if states('sensor.pdc_frequenza_compressore') | float(0) > 0 else 0 }}
+        availability: >-
+          {{ has_value('sensor.pdc_portata_acqua') and has_value('sensor.pdc_mandata') and has_value('sensor.pdc_ritorno') and has_value('sensor.pdc_frequenza_compressore') }}
+
+      - name: "PDC COP istantaneo"
+        unique_id: pdc_cop_istantaneo
+        state_class: measurement
+        icon: "mdi:chart-line"
+        state: >-
+          {% set e = states('sensor.pdc_potenza_elettrica') | float(0) %}
+          {{ (states('sensor.pdc_potenza_termica') | float(0) / e) | round(2) if e > 0 else 0 }}
+        availability: >-
+          {{ states('sensor.pdc_potenza_elettrica') | float(0) > 200 and states('sensor.pdc_potenza_termica') | float(0) > 0 }}
+
+      - name: "PDC COP giornaliero"
+        unique_id: pdc_cop_giornaliero
+        state_class: measurement
+        icon: "mdi:chart-line"
+        state: >-
+          {% set e = states('sensor.pdc_energia_elettrica_giorno') | float(0) %}
+          {{ (states('sensor.pdc_energia_termica_giorno') | float(0) / e) | round(2) if e > 0 else 0 }}
+        availability: >-
+          {{ states('sensor.pdc_energia_elettrica_giorno') | float(0) > 0.1 and states('sensor.pdc_energia_termica_giorno') | float(0) > 0 }}
+
+      - name: "PDC COP mensile"
+        unique_id: pdc_cop_mensile
+        state_class: measurement
+        icon: "mdi:chart-line"
+        state: >-
+          {% set e = states('sensor.pdc_energia_elettrica_mese') | float(0) %}
+          {{ (states('sensor.pdc_energia_termica_mese') | float(0) / e) | round(2) if e > 0 else 0 }}
+        availability: >-
+          {{ states('sensor.pdc_energia_elettrica_mese') | float(0) > 0.1 and states('sensor.pdc_energia_termica_mese') | float(0) > 0 }}
+
+  - binary_sensor:
+      - name: "PDC compressore in funzione"
+        unique_id: pdc_compressore_in_funzione
+        device_class: running
+        state: "{{ states('sensor.pdc_frequenza_compressore') | float(0) > 0 }}"
+        availability: "{{ has_value('sensor.pdc_frequenza_compressore') }}"
+
+      - name: "PDC sbrinamento"
+        unique_id: pdc_sbrinamento
+        icon: "mdi:snowflake-melt"
+        state: "{{ is_state('sensor.pdc_modo', 'Sbrinamento') }}"
+        availability: "{{ has_value('sensor.pdc_modo') }}"
+
+sensor:
+  # Da potenza (W) a energia (kWh)
+  - platform: integration
+    name: "PDC energia termica"
+    unique_id: pdc_energia_termica
+    source: sensor.pdc_potenza_termica
+    unit_prefix: k
+    unit_time: h
+    method: left
+    round: 3
+    max_sub_interval:
+      minutes: 1
+
+  - platform: integration
+    name: "PDC energia elettrica"
+    unique_id: pdc_energia_elettrica
+    source: sensor.pdc_potenza_elettrica
+    unit_prefix: k
+    unit_time: h
+    method: left
+    round: 3
+    max_sub_interval:
+      minutes: 1
+
+  - platform: history_stats
+    name: "PDC avviamenti oggi"
+    unique_id: pdc_avviamenti_oggi
+    entity_id: binary_sensor.pdc_compressore_in_funzione
+    state: "on"
+    type: count
+    start: "{{ today_at() }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: "PDC ore compressore oggi"
+    unique_id: pdc_ore_compressore_oggi
+    entity_id: binary_sensor.pdc_compressore_in_funzione
+    state: "on"
+    type: time
+    start: "{{ today_at() }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: "PDC sbrinamenti oggi"
+    unique_id: pdc_sbrinamenti_oggi
+    entity_id: binary_sensor.pdc_sbrinamento
+    state: "on"
+    type: count
+    start: "{{ today_at() }}"
+    end: "{{ now() }}"
+
+utility_meter:
+  pdc_energia_termica_giorno:
+    unique_id: pdc_energia_termica_giorno
+    source: sensor.pdc_energia_termica
+    cycle: daily
+    net_consumption: true
+  pdc_energia_termica_mese:
+    unique_id: pdc_energia_termica_mese
+    source: sensor.pdc_energia_termica
+    cycle: monthly
+    net_consumption: true
+  pdc_energia_elettrica_giorno:
+    unique_id: pdc_energia_elettrica_giorno
+    source: sensor.pdc_energia_elettrica
+    cycle: daily
+  pdc_energia_elettrica_mese:
+    unique_id: pdc_energia_elettrica_mese
+    source: sensor.pdc_energia_elettrica
+    cycle: monthly
+  pdc_energia_riscaldamento_giorno:
+    unique_id: pdc_energia_riscaldamento_giorno
+    source: sensor.pdc_energia_riscaldamento
+    cycle: daily
+  pdc_energia_riscaldamento_mese:
+    unique_id: pdc_energia_riscaldamento_mese
+    source: sensor.pdc_energia_riscaldamento
+    cycle: monthly
+  pdc_energia_acs_giorno:
+    unique_id: pdc_energia_acs_giorno
+    source: sensor.pdc_energia_acs
+    cycle: daily
+  pdc_energia_acs_mese:
+    unique_id: pdc_energia_acs_mese
+    source: sensor.pdc_energia_acs
+    cycle: monthly
+  pdc_energia_raffrescamento_giorno:
+    unique_id: pdc_energia_raffrescamento_giorno
+    source: sensor.pdc_energia_raffrescamento
+    cycle: daily
+  pdc_energia_raffrescamento_mese:
+    unique_id: pdc_energia_raffrescamento_mese
+    source: sensor.pdc_energia_raffrescamento
+    cycle: monthly

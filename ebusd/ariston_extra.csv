@@ -1,0 +1,109 @@
+# Definizioni aggiuntive per ebusd - Ariston BridgeNet (pompa di calore)
+# Da affiancare ad ariston.csv di wrongisthenewright, nella stessa cartella (--configpath).
+# Ricavate dal log del 2026-12-08 15:14-15:32 (ciclo ACS in corso).
+#
+# Le definizioni sono PASSIVE (b / g / uw), tranne i contatori in fondo (r5): sola lettura, nessuna scrittura.
+#
+# I campi "id_xxxx" verificano che nel messaggio ci sia proprio quel registro (==valore): se la rotazione
+# dell'EM produce un messaggio con registri diversi, ebusd lo scarta invece di pubblicare valori sbagliati.
+#
+# I nomi "unk_xxxx" / "temp_xxxx" sono registri non ancora identificati: xxxx e' l'ID registro.
+# Il significato va confermato confrontando i valori con display/app in momenti diversi.
+#
+# NOMI: ebusd pubblica in HA solo i messaggi il cui nome contiene una delle parole di filter-name in mqtt-hassio.cfg
+# (status, temp, count, energy, power, hours, starts, mode...). Gli altri vengono decodificati ma non diventano entita'.
+#
+# type,circuit,name,comment,QQ,ZZ,PBSB,ID,field,part,type,divider/values,unit,comment,...
+
+############################################################################################
+####  BROADCAST DELL'ENERGY MANAGER (13 -> fe, 2010)                                    ####
+####  Il gestore manda a rotazione i suoi registri, 3-4 per messaggio. Record da 2 byte  ####
+####  (ID registro + valore 16 bit) oppure 3 byte (valore 16 bit + 1 byte di stato) per  ####
+####  i registri xx47 / xx96 / xx97 / xx9e / xx9f.                                       ####
+############################################################################################
+
+# c200 pompa principale (stesso registro di heatpump_main_pump) + c74b sottofase? (20 in ACS, 71 a fine ACS, 162 in riscaldamento) + c94b stato sistema (come hybrid_status)
+b,energymgr,live_status,Stato live (pompa principale / stato sistema),13,fe,2010,c200,main_pump_live,,UIN,0=off;1=on,,,id_c74b,,UIN,==19399,,verifica ID registro,em_phase,,UIN,20=dhw;71=dhw_end;74=pump_overrun;113=pump_only;161=heating_first_hour;162=heating;178=pump_starting;190=idle;191=request_pending,,c74b,id_c94b,,UIN,==19401,,verifica ID registro,hybrid_status_live,,UIN,0=Stand-By;1=Antifreeze Cycle;2=Heating Cycle;3=DHW Cycle;4=DHW Cycle (HP);5=Air Purge function;6=Chimney Clean Function;7=Floor Drying Cycle;8=No Heat Generation;9=Manual Mode;10=Error/Manual Mode;11=Initialization;12=Off;14=Cooling Cycle;15=DHW Antifreeze Cycle;16=Photovoltaic Integration;17=Dehumidification;18=Pump Down;19=Buffer Heating and DHW;20=Buffer Cooling and DHW
+
+# d746: livello ACS attivo: 1 = economy (obiettivo 35), 2 = comfort (obiettivo 45); coincide con 6147 nel 99.9% dei messaggi
+b,energymgr,dhw_level_status,Livello ACS attivo,13,fe,2010,d346,unk_d346,,UIN,,,,id_d746,,UIN,==18135,,verifica ID registro,dhw_level,,UIN,1=economy;2=comfort,,,,,IGN:8
+
+b,energymgr,live_6447,Registri 6447/cf9c/d79c,13,fe,2010,6447,temp_6447,,SIN,10,°C,,,,IGN:1,,,,id_cf9c,,UIN,==40143,,verifica ID registro,unk_cf9c,,UIN,,,,id_d79c,,UIN,==40151,,verifica ID registro,unk_d79c,,UIN
+
+# 759e: sensore alto del puffer (menu Sensys 20.1.2). d99c: 2 = la PDC sta caricando il puffer, 1 = no
+b,energymgr,buffer_temp_status,Temperatura puffer,13,fe,2010,d99c,buffer_charging,,UIN,1=no;2=yes,,,id_da9c,,UIN,==40154,,verifica ID registro,,,IGN:2,,,,id_759e,,UIN,==40565,,verifica ID registro,buffer_temp,,SIN,10,°C
+
+# 769e: sensore basso del puffer (menu Sensys 20.1.0); qui segue il ritorno PDC (EWT). 649f: copia del setpoint di mandata (6047)
+b,energymgr,flow_setpoint_temp,Ritorno e setpoint mandata,13,fe,2010,769e,return_temp,,SIN,10,°C,,,,IGN:1,,,,id_779e,,UIN,==40567,,verifica ID registro,,,IGN:2,,,,,,IGN:1,,,,id_649f,,UIN,==40804,,verifica ID registro,flow_setpoint,,SIN,10,°C
+
+b,energymgr,live_d1f2,Registri d1f2/d2f2/d3f2,13,fe,2010,d1f2,unk_d1f2,,UIN,,,,id_d2f2,,UIN,==62162,,verifica ID registro,unk_d2f2,,UIN,,,,id_d3f2,,UIN,==62163,,verifica ID registro,unk_d3f2,,UIN
+
+# 1b45: richiesta di carica del puffer (menu Sensys 20.1.3)
+b,energymgr,buffer_request_status,Richiesta carica puffer,13,fe,2010,1b45,buffer_request,,UIN,0=off;1=on
+
+# Gruppo di temperature/setpoint (6f96=19.0, 6197=27.0, 6297=20.0, 6397=20.0, 6497..6797=40.0)
+b,energymgr,live_6f96,Setpoint 6f96/6197/6297,13,fe,2010,6f96,temp_6f96,,SIN,10,°C,,,,IGN:1,,,,id_6197,,UIN,==38753,,verifica ID registro,temp_6197,,SIN,10,°C,,,,IGN:1,,,,id_6297,,UIN,==38754,,verifica ID registro,temp_6297,,SIN,10,°C
+b,energymgr,live_6397,Setpoint 6397/6497/6597,13,fe,2010,6397,temp_6397,,SIN,10,°C,,,,IGN:1,,,,id_6497,,UIN,==38756,,verifica ID registro,temp_6497,,SIN,10,°C,,,,IGN:1,,,,id_6597,,UIN,==38757,,verifica ID registro,temp_6597,,SIN,10,°C
+b,energymgr,live_6697,Setpoint 6697/6797,13,fe,2010,6697,temp_6697,,SIN,10,°C,,,,IGN:1,,,,id_6797,,UIN,==38759,,verifica ID registro,temp_6797,,SIN,10,°C
+
+############################################################################################
+####  BROADCAST DEL DISPOSITIVO 7f (7f -> fe, 2010)                                     ####
+############################################################################################
+
+b,sensys,live_d3f9,Registro d3f9,7f,fe,2010,d3f9,unk_d3f9,,UIN
+# cff9 = 75 come la modulazione compressore richiesta (c446) nello stesso momento
+b,sensys,live_cff9,Registri cff9/ddf2,7f,fe,2010,cff9,unk_cff9,,UIN,,,,id_ddf2,,UIN,==62173,,verifica ID registro,unk_ddf2,,UIN
+
+############################################################################################
+####  COMANDI ENERGY MANAGER -> POMPA DI CALORE (13 -> 1e, 2020)                        ####
+####  "uw" = scrittura passiva: ebusd legge cosa l'EM chiede alla PDC (ogni ~5 s).       ####
+####  Record: ID registro (2 byte) + valore (1 byte, oppure 2 byte per 6a47 / 659f).     ####
+############################################################################################
+
+uw,heatpump,cmd_d5f0,Comando EM->PDC d5f0,13,1e,2020,d5f0,unk_d5f0,m,UCH
+
+# 1ef3: modalita' silenziosa attiva in questo momento (confermato anche da altri impianti): 1 = compressore limitato al 75%, 0 = limite 100%
+uw,heatpump,quiet_mode_status,Modalita' silenziosa attiva,13,1e,2020,0b45,,m,IGN:1,,,,id_1745,m,UIN,==17687,,verifica ID registro,,m,IGN:1,,,,id_1a45,m,UIN,==17690,,verifica ID registro,,m,IGN:1,,,,id_1ef3,m,UIN,==62238,,verifica ID registro,quiet_mode,m,UCH,0=off;1=on
+
+# c33e e' un contatore che scende da -1 a -36 e ricomincia (heartbeat), c446 = limite modulazione compressore
+# (75 normalmente, 100 durante ACS quando l'EM toglie la modalita' silenziosa: 2026-12-09 11:59-12:15, compressore a 61 Hz e 5.4 kW),
+# cd46 = modo richiesto (3 = Heating, 0 = OFF a fine ciclo), 6a47 = mandata richiesta (60.0 in ACS, 32.0 in riscaldamento)
+# NB: alle transizioni l'EM manda una variante senza 6a47 (con c046): viene scartata dalla verifica degli ID (errore isolato nel log, innocuo)
+uw,heatpump,hp_request_status,Richiesta EM->PDC (limite/modo/mandata),13,1e,2020,c33e,,m,IGN:1,,,,id_c446,m,UIN,==18116,,verifica ID registro,compr_limit,m,UCH,,%,c446,id_cd46,m,UIN,==18125,,verifica ID registro,mode_req,m,UCH,0=OFF;1=Stand_by;2=Cooling;3=Heating;4=Heating_boost;5=Cooling_boost;6=Heating_rating;7=Cooling_rating;8=Antifreeze;9=Defrost,,cd46,id_6a47,m,UIN,==18282,,verifica ID registro,lwt_target,m,SIN,10,°C,6a47
+
+# d09c: 0 = ferma, 2 = ACS / post-circolazione, 10 = riscaldamento
+uw,heatpump,hp_service_mode,Servizio richiesto alla PDC,13,1e,2020,ce9c,,m,IGN:1,,,,id_d09c,m,UIN,==40144,,verifica ID registro,service,m,UCH,0=off;1=transition;2=dhw_or_overrun;10=heating,,d09c,id_d89c,m,UIN,==40152,,verifica ID registro,,m,IGN:1,,,,id_659f,m,UIN,==40805,,verifica ID registro,delta_t,m,UIN,10,,659f (5.0 fisso)
+
+uw,heatpump,cmd_c046,Comandi EM->PDC c046/df9c,13,1e,2020,c046,unk_c046,m,UCH,,,,id_df9c,m,UIN,==40159,,verifica ID registro,unk_df9c,m,UCH
+
+############################################################################################
+####  LETTURE CHE L'ENERGY MANAGER FA ALLA PDC (13 -> 1e, 2000), CATTURATE AL VOLO       ####
+####  Risposta: 1 byte maschera dei valori validi, poi i valori in ordine.               ####
+############################################################################################
+
+# Potenza elettrica assorbita: l'EM la legge ogni ~26 s, cosi' arriva in HA senza polling (2300-2550 W nel log)
+g,heatpump,live_power,Potenza assorbita PDC (letta da EM),13,1e,2000,7c4f,,s,IGN:1,,,,power_consumption_live,s,UIN,,W
+
+g,heatpump,live_compressor_temp,Aspirazione/mandata compressore (letti da EM),13,1e,2000,7217731762476347,,s,IGN:1,,,,suction_temp_live,s,SIN,10,°C,,discharge_temp_live,s,SIN,10,°C,,,s,IGN:4
+
+# Stato PDC letto dall'EM ogni ~5 s: portata, modo (9 = Defrost), frequenza compressore, stato compressore (d84b).
+# d84b: 12 -> 13 -> 14 -> 15 sono le fasi di avvio, 11 timeguard, 1 arresto, 10 standby, 18 sbrinamento, 19 ferma senza richiesta.
+# Modo 15: nel file originale si chiama Soft_fail, ma qui compare sempre e solo con pompa spenta e nessuna richiesta: NON e' un guasto.
+# NB: ha un ID piu' lungo di heatpump_flowmeter (6e13): ebusd usa questo messaggio per il traffico EM->PDC e heatpump_flowmeter smette di aggiornarsi da solo. Per questo in ariston.csv heatpump_flowmeter e' r1 (lettura attiva continua). La portata e' comunque anche qui in flow_live.
+g,heatpump,live_status_hp,Stato PDC (portata/modo/compressore),13,1e,2000,6e13ca46cb46d84b,,s,IGN:1,,,,flow_live,s,UIN,10,l/min,,mode_live,s,UCH,0=OFF;1=Stand_by;2=Cooling;3=Heating;4=Heating_boost;5=Cooling_boost;6=Heating_rating;7=Cooling_rating;8=Antifreeze;9=Defrost;10=Overtemp_prot;11=Timeguard;12=System_error;13=Reset_service;14=Coolant_recovery;15=Idle_no_request,,,compr_freq_live,s,UCH,,Hz,,compr_state_live,s,UCH,1=stopping;10=standby;11=timeguard;12=starting;13=start_ramp_1;14=start_ramp_2;15=running;18=defrost;19=idle
+
+g,heatpump,live_flags,Registri 0845/1945/0af4 (letti da EM),13,1e,2000,084519450af4,,s,IGN:1,,,,unk_0845,s,UCH,,,,unk_1945,s,UCH,,,,unk_0af4,s,UCH
+
+
+############################################################################################
+####  CONTATORI (energy manager, 18)                                                    ####
+############################################################################################
+
+# Energia elettrica assorbita dalla PDC, contatore a 32 bit in unita' da 10 kJ (360 = 1 kWh).
+# Verificati integrando la potenza 7c4f su 13 intervalli: scarto 1-5% (riscaldamento) e 0.5% (ACS).
+r5,energymgr,energy_heating,Energia elettrica riscaldamento,,18,2000,52d953d9,,s,IGN:1,,,,total,s,ULG,360,kWh
+r5,energymgr,energy_dhw,Energia elettrica ACS,,18,2000,54d955d9,,s,IGN:1,,,,total,s,ULG,360,kWh
+# Raffrescamento: dedotto dalla posizione, fermo in inverno. Da confermare in estate.
+r5,energymgr,energy_cooling,Energia elettrica raffrescamento (da confermare),,18,2000,56d957d9,,s,IGN:1,,,,total,s,ULG,360,kWh
+# Ore di carica puffer (menu Sensys 20.2.0 e 20.2.1)
+r5,energymgr,buffer_charge_hours,Ore carica puffer,,18,2000,5ad15bd1,,s,IGN:1,,,,heating,s,UIN,,h,,cooling,s,UIN,,h

@@ -1,0 +1,322 @@
+# Pannello "Pompa di calore" per pompa di calore Ariston BridgeNet.
+# Richiede homeassistant/packages/ariston_pdc.yaml. Usa solo schede native di Home Assistant.
+# Uso: Impostazioni > Plance > Aggiungi plancia > Nuova plancia da zero, poi
+# matita > tre puntini > Editor di configurazione testuale, e incollare tutto il file.
+views:
+  - title: "Panoramica"
+    path: panoramica
+    icon: "mdi:heat-pump"
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: "Adesso"
+            icon: "mdi:heat-pump"
+          - type: tile
+            entity: sensor.pdc_modo
+            name: "Modo"
+            color: orange
+          - type: tile
+            entity: sensor.pdc_fase
+            name: "Fase"
+          - type: tile
+            entity: sensor.pdc_stato_compressore
+            name: "Compressore"
+          - type: tile
+            entity: sensor.pdc_frequenza_compressore
+            name: "Frequenza"
+            color: blue
+          - type: gauge
+            entity: sensor.pdc_potenza_elettrica
+            name: "Potenza assorbita"
+            min: 0
+            max: 6000
+            needle: true
+            grid_options:
+              columns: 6
+          - type: gauge
+            entity: sensor.pdc_cop_istantaneo
+            name: "COP istantaneo"
+            min: 0
+            max: 8
+            needle: true
+            severity:
+              red: 0
+              yellow: 2.5
+              green: 3.5
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: "Temperature"
+            icon: "mdi:thermometer"
+          - type: tile
+            entity: sensor.pdc_mandata
+            name: "Mandata"
+            color: red
+          - type: tile
+            entity: sensor.pdc_ritorno
+            name: "Ritorno"
+            color: blue
+          - type: tile
+            entity: sensor.pdc_mandata_richiesta
+            name: "Mandata richiesta"
+          - type: tile
+            entity: sensor.pdc_delta_t
+            name: "Delta T"
+          - type: tile
+            entity: sensor.pdc_temperatura_esterna
+            name: "Esterna"
+            color: cyan
+          - type: tile
+            entity: sensor.pdc_portata_acqua
+            name: "Portata"
+      - type: grid
+        cards:
+          - type: heading
+            heading: "ACS e puffer"
+            icon: "mdi:water-boiler"
+          - type: tile
+            entity: sensor.pdc_temperatura_acs
+            name: "Acqua sanitaria"
+            color: red
+          - type: tile
+            entity: sensor.pdc_obiettivo_acs
+            name: "Obiettivo ACS"
+          - type: tile
+            entity: sensor.pdc_livello_acs
+            name: "Livello ACS"
+          - type: tile
+            entity: sensor.pdc_temperatura_puffer
+            name: "Puffer"
+            color: orange
+          - type: tile
+            entity: sensor.pdc_richiesta_puffer
+            name: "Richiesta puffer"
+          - type: tile
+            entity: sensor.pdc_carica_puffer
+            name: "Carica in corso"
+      - type: grid
+        cards:
+          - type: heading
+            heading: "Oggi"
+            icon: "mdi:calendar-today"
+          - type: tile
+            entity: sensor.pdc_cop_giornaliero
+            name: "COP"
+            color: green
+          - type: tile
+            entity: sensor.pdc_avviamenti_oggi
+            name: "Avviamenti"
+          - type: tile
+            entity: sensor.pdc_ore_compressore_oggi
+            name: "Ore compressore"
+          - type: tile
+            entity: sensor.pdc_sbrinamenti_oggi
+            name: "Sbrinamenti"
+          - type: tile
+            entity: sensor.pdc_energia_elettrica_giorno
+            name: "Elettrica"
+            color: amber
+          - type: tile
+            entity: sensor.pdc_energia_termica_giorno
+            name: "Termica"
+            color: red
+      - type: grid
+        cards:
+          - type: history-graph
+            title: "Temperature, ultime 24 ore"
+            hours_to_show: 24
+            entities:
+              - entity: sensor.pdc_mandata
+                name: "Mandata"
+              - entity: sensor.pdc_ritorno
+                name: "Ritorno"
+              - entity: sensor.pdc_mandata_richiesta
+                name: "Richiesta"
+              - entity: sensor.pdc_temperatura_puffer
+                name: "Puffer"
+            grid_options:
+              columns: full
+        column_span: 2
+  - title: "Energia e COP"
+    path: energia
+    icon: "mdi:lightning-bolt"
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: "Rendimento"
+            icon: "mdi:chart-line"
+          - type: tile
+            entity: sensor.pdc_cop_istantaneo
+            name: "COP adesso"
+          - type: tile
+            entity: sensor.pdc_cop_giornaliero
+            name: "COP oggi"
+            color: green
+          - type: tile
+            entity: sensor.pdc_cop_mensile
+            name: "COP mese"
+            color: green
+          - type: tile
+            entity: sensor.pdc_potenza_termica
+            name: "Potenza termica"
+            color: red
+      - type: grid
+        cards:
+          - type: heading
+            heading: "Consumo elettrico del mese"
+            icon: "mdi:meter-electric"
+          - type: tile
+            entity: sensor.pdc_energia_riscaldamento_mese
+            name: "Riscaldamento"
+            color: orange
+          - type: tile
+            entity: sensor.pdc_energia_acs_mese
+            name: "ACS"
+            color: red
+          - type: tile
+            entity: sensor.pdc_energia_raffrescamento_mese
+            name: "Raffrescamento"
+            color: blue
+          - type: tile
+            entity: sensor.pdc_energia_elettrica_mese
+            name: "Totale"
+            color: amber
+      - type: grid
+        cards:
+          - type: statistics-graph
+            title: "Consumo elettrico giornaliero"
+            chart_type: bar
+            period: day
+            days_to_show: 30
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.pdc_energia_riscaldamento
+                name: "Riscaldamento"
+              - entity: sensor.pdc_energia_acs
+                name: "ACS"
+              - entity: sensor.pdc_energia_raffrescamento
+                name: "Raffrescamento"
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: history-graph
+            title: "Potenza, ultime 24 ore"
+            hours_to_show: 24
+            entities:
+              - entity: sensor.pdc_potenza_termica
+                name: "Termica"
+              - entity: sensor.pdc_potenza_elettrica
+                name: "Elettrica"
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: "Contatori totali"
+            icon: "mdi:counter"
+          - type: tile
+            entity: sensor.pdc_energia_riscaldamento
+            name: "Riscaldamento"
+          - type: tile
+            entity: sensor.pdc_energia_acs
+            name: "ACS"
+          - type: tile
+            entity: sensor.pdc_energia_raffrescamento
+            name: "Raffrescamento"
+          - type: tile
+            entity: sensor.pdc_ore_totali
+            name: "Ore totali"
+          - type: tile
+            entity: sensor.pdc_ore_acs
+            name: "Ore ACS"
+          - type: tile
+            entity: sensor.pdc_ore_sbrinamento
+            name: "Ore sbrinamento"
+  - title: "Tecnico"
+    path: tecnico
+    icon: "mdi:tools"
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: "Circuito frigorifero"
+            icon: "mdi:snowflake-thermometer"
+          - type: tile
+            entity: sensor.pdc_pressione_evaporazione
+            name: "Pressione evaporazione"
+          - type: tile
+            entity: sensor.pdc_pressione_condensazione
+            name: "Pressione condensazione"
+          - type: tile
+            entity: sensor.pdc_temperatura_aspirazione
+            name: "Aspirazione"
+          - type: tile
+            entity: sensor.pdc_temperatura_scarico
+            name: "Scarico compressore"
+          - type: tile
+            entity: sensor.pdc_temperatura_evaporatore
+            name: "Evaporatore"
+          - type: tile
+            entity: sensor.pdc_limite_compressore
+            name: "Limite compressore"
+      - type: grid
+        cards:
+          - type: heading
+            heading: "Stato"
+            icon: "mdi:information-outline"
+          - type: tile
+            entity: sensor.pdc_circolatore
+            name: "Circolatore"
+          - type: tile
+            entity: sensor.pdc_modalita_silenziosa
+            name: "Modalità silenziosa"
+          - type: tile
+            entity: binary_sensor.pdc_compressore_in_funzione
+            name: "Compressore"
+          - type: tile
+            entity: binary_sensor.pdc_sbrinamento
+            name: "Sbrinamento"
+          - type: tile
+            entity: sensor.pdc_temperatura_zona_1
+            name: "Zona 1"
+          - type: tile
+            entity: sensor.pdc_setpoint_zona_1
+            name: "Setpoint zona 1"
+      - type: grid
+        cards:
+          - type: history-graph
+            title: "Cicli del compressore, ultime 24 ore"
+            hours_to_show: 24
+            entities:
+              - entity: sensor.pdc_frequenza_compressore
+                name: "Frequenza"
+              - entity: sensor.pdc_stato_compressore
+                name: "Stato"
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: history-graph
+            title: "Mandata e puffer, ultime 6 ore"
+            hours_to_show: 6
+            entities:
+              - entity: sensor.pdc_mandata
+                name: "Mandata"
+              - entity: sensor.pdc_mandata_richiesta
+                name: "Richiesta"
+              - entity: sensor.pdc_temperatura_puffer
+                name: "Puffer"
+            grid_options:
+              columns: full
