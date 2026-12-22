@@ -1,8 +1,8 @@
-# Pompa di calore Ariston in Home Assistant, via eBUS
+# Pompa di calore Ariston / Elco in Home Assistant, via eBUS
 
-Legge i dati di una pompa di calore **Ariston con bus BridgeNet** direttamente dal bus, in locale e senza cloud, e li porta in Home Assistant tramite [ebusd](https://github.com/john30/ebusd).
+Legge i dati di una pompa di calore **del gruppo Ariston con bus BridgeNet** (provato su **Elco AEROTOP MONO 11X**) direttamente dal bus, in locale e senza cloud, e li porta in Home Assistant tramite [ebusd](https://github.com/john30/ebusd).
 
-> **English:** ebusd configuration for Ariston BridgeNet heat pumps, with extra decoded registers (energy counters, buffer, compressor state, live power), a Home Assistant package with COP calculation and ready-made Lovelace dashboards. Documentation is in Italian. Based on the work of [wrongisthenewright](https://github.com/wrongisthenewright/ebusd-configuration-ariston-bridgenet), GPL-3.0.
+> **English:** ebusd configuration for Ariston / Elco BridgeNet heat pumps (tested on an Elco AEROTOP MONO 11X), with extra decoded registers (energy counters, buffer, compressor state, live power), a Home Assistant package with COP calculation and ready-made Lovelace dashboards. Documentation is in Italian. Based on the work of [wrongisthenewright](https://github.com/wrongisthenewright/ebusd-configuration-ariston-bridgenet), GPL-3.0.
 
 ## Cosa si ottiene
 
@@ -54,7 +54,7 @@ Dati reali, ripresi meno di un'ora dopo l'installazione: per questo i grafici so
 
 ## Su quale impianto è stato provato
 
-Pompa di calore Ariston **senza caldaia**, con Energy Manager, interfaccia Sensys, gateway, puffer e bollitore ACS, in riscaldamento e ACS invernali, con Home Assistant 2026.12. Il raffrescamento non è ancora stato verificato.
+Pompa di calore **Elco AEROTOP MONO 11X**, **senza caldaia**, con Energy Manager, interfaccia Sensys, gateway, puffer e bollitore ACS, in riscaldamento e ACS invernali, con Home Assistant 2026.12. Il raffrescamento non è ancora stato verificato.
 
 Altri impianti BridgeNet (Ariston, Chaffoteaux, Elco) possono avere registri diversi. **Se avete una caldaia**, nel file `ariston.csv` togliete `#NO-BOILER# ` all'inizio delle righe che la riguardano.
 
