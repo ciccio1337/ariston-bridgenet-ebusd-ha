@@ -74,6 +74,12 @@ Sono state analizzate circa 35 ore di traffico grezzo (570.000 messaggi validi, 
 | 15 | In funzione |
 | 18 | Sbrinamento |
 
+## Modalità silenziosa e limite del compressore
+
+Sull'impianto di prova la modalità silenziosa (`1ef3` = 1) limita il compressore al 75% (`c446`). Quando si disattiva, il limite passa al 100% entro pochi secondi; quando si riattiva, torna al 75%. Osservato nei log del 9 e 10 dicembre 2026, durante la carica ACS.
+
+Il limite riguarda la potenza massima: a basso carico il compressore modula comunque molto sotto. Gli orari sono in `quiet_start_mode` e `quiet_end_mode` (menu 1.12.3 e 1.12.4).
+
 ## Come regola il puffer
 
 Con setpoint fisso (`1f23` = 0) la carica parte quando `759e` scende sotto *setpoint − isteresi* e finisce al setpoint.
