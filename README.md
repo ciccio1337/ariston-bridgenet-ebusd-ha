@@ -13,6 +13,16 @@ Legge i dati di una pompa di calore **Ariston con bus BridgeNet** direttamente d
 - **Diagnostica:** pressioni, temperature del circuito frigorifero, ore, avviamenti, sbrinamenti.
 - **Pannelli pronti** da incollare in Home Assistant.
 
+## Screenshot
+
+| Panoramica | Energia e COP |
+|---|---|
+| ![Vista Panoramica](docs/screenshot/panoramica.png) | ![Vista Energia e COP](docs/screenshot/energia.png) |
+| **Tecnico** | **Grafici ApexCharts** |
+| ![Vista Tecnico](docs/screenshot/tecnico.png) | ![Grafici ApexCharts](docs/screenshot/grafici.png) |
+
+Dati reali, ripresi meno di un'ora dopo l'installazione: per questo i grafici sono ancora quasi vuoti.
+
 ## Contenuto
 
 | Cartella | File | A cosa serve |

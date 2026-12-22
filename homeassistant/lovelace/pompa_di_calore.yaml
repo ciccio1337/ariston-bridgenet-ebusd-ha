@@ -63,7 +63,7 @@ views:
             color: blue
           - type: tile
             entity: sensor.pdc_mandata_richiesta
-            name: "Mandata richiesta"
+            name: "Richiesta"
           - type: tile
             entity: sensor.pdc_delta_t
             name: "Delta T"
@@ -81,7 +81,7 @@ views:
             icon: "mdi:water-boiler"
           - type: tile
             entity: sensor.pdc_temperatura_acs
-            name: "Acqua sanitaria"
+            name: "Bollitore"
             color: red
           - type: tile
             entity: sensor.pdc_obiettivo_acs
@@ -95,10 +95,10 @@ views:
             color: orange
           - type: tile
             entity: sensor.pdc_richiesta_puffer
-            name: "Richiesta puffer"
+            name: "Richiesta"
           - type: tile
             entity: sensor.pdc_carica_puffer
-            name: "Carica in corso"
+            name: "Carica"
       - type: grid
         cards:
           - type: heading
@@ -113,7 +113,7 @@ views:
             name: "Avviamenti"
           - type: tile
             entity: sensor.pdc_ore_compressore_oggi
-            name: "Ore compressore"
+            name: "Ore accesa"
           - type: tile
             entity: sensor.pdc_sbrinamenti_oggi
             name: "Sbrinamenti"
@@ -255,22 +255,22 @@ views:
             icon: "mdi:snowflake-thermometer"
           - type: tile
             entity: sensor.pdc_pressione_evaporazione
-            name: "Pressione evaporazione"
+            name: "P. evaporazione"
           - type: tile
             entity: sensor.pdc_pressione_condensazione
-            name: "Pressione condensazione"
+            name: "P. condensazione"
           - type: tile
             entity: sensor.pdc_temperatura_aspirazione
             name: "Aspirazione"
           - type: tile
             entity: sensor.pdc_temperatura_scarico
-            name: "Scarico compressore"
+            name: "Scarico"
           - type: tile
             entity: sensor.pdc_temperatura_evaporatore
             name: "Evaporatore"
           - type: tile
             entity: sensor.pdc_limite_compressore
-            name: "Limite compressore"
+            name: "Limite"
       - type: grid
         cards:
           - type: heading
@@ -281,7 +281,7 @@ views:
             name: "Circolatore"
           - type: tile
             entity: sensor.pdc_modalita_silenziosa
-            name: "Modalità silenziosa"
+            name: "Silenziosa"
           - type: tile
             entity: binary_sensor.pdc_compressore_in_funzione
             name: "Compressore"

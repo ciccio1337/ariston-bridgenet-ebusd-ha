@@ -18,6 +18,12 @@ File: [`pompa_di_calore.yaml`](../homeassistant/lovelace/pompa_di_calore.yaml). 
 | **Energia e COP** | COP, consumi per servizio, grafico giornaliero, contatori totali |
 | **Tecnico** | Circuito frigorifero, limiti, zona 1, cicli del compressore |
 
+![Vista Panoramica](screenshot/panoramica.png)
+
+![Vista Energia e COP](screenshot/energia.png)
+
+![Vista Tecnico](screenshot/tecnico.png)
+
 ## Grafici avanzati
 
 File: [`grafici_apexcharts.yaml`](../homeassistant/lovelace/grafici_apexcharts.yaml). Serve **ApexCharts Card**, da HACS.
@@ -26,6 +32,8 @@ File: [`grafici_apexcharts.yaml`](../homeassistant/lovelace/grafici_apexcharts.y
 - Potenza e COP
 - COP giornaliero degli ultimi 30 giorni
 - Avviamenti al giorno (limitati ai giorni conservati dal recorder, 10 se non modificato)
+
+![Grafici ApexCharts](screenshot/grafici.png)
 
 ## Come leggere i dati
 
